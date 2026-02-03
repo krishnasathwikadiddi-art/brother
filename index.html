@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Champion 🏐</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.12);
+        padding: 30px;
+        border-radius: 20px;
+        text-align: center;
+        width: 90%;
+        max-width: 420px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.6);
+        backdrop-filter: blur(12px);
+    }
+
+    h1, h2 {
+        color: #ffd369;
+    }
+
+    p {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    button {
+        background: #ffd369;
+        color: #000;
+        border: none;
+        padding: 12px 28px;
+        margin: 10px;
+        border-radius: 30px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #ffcc00;
+    }
+
+    input {
+        width: 90%;
+        padding: 12px;
+        margin: 15px 0;
+        border-radius: 10px;
+        border: none;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Balloons */
+    .balloon {
+        position: absolute;
+        bottom: -120px;
+        width: 55px;
+        height: 75px;
+        border-radius: 50%;
+        animation: float 6s infinite ease-in;
+    }
+
+    .balloon::after {
+        content: '';
+        position: absolute;
+        width: 2px;
+        height: 40px;
+        background: white;
+        top: 75px;
+        left: 50%;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-900px); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 : LOVE QUESTION -->
+<div class="card" id="step1">
+    <h2>Important Question 😌</h2>
+    <p>Do you love your sister? 💙</p>
+    <button onclick="loveYes()">YES ❤️</button>
+    <button onclick="loveNo()">NO 😏</button>
+    <p id="loveMsg" style="margin-top:15px; color:#ffd369;"></p>
+</div>
+
+<!-- STEP 2 : AGE -->
+<div class="card hidden" id="step2">
+    <h2>One more thing 💪</h2>
+    <p>Enter your age 🎂</p>
+    <input type="number" id="ageInput" placeholder="Your age">
+    <button onclick="showSurprise()">Reveal 🎁</button>
+</div>
+
+<!-- FINAL -->
+<div class="card hidden" id="final">
+    <h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+    <h2 id="ageText"></h2>
+    <p id="message"></p>
+    <p>🏐🎂🎈👑</p>
+</div>
+
+<script>
+function loveYes() {
+    document.getElementById("step1").classList.add("hidden");
+    document.getElementById("step2").classList.remove("hidden");
+}
+
+function loveNo() {
+    document.getElementById("loveMsg").innerText =
+        "You have no other option except to love her 😌💙 Click YES";
+}
+
+function showSurprise() {
+    const age = document.getElementById("ageInput").value;
+
+    if (age === "") {
+        alert("Enter your age 😄");
+        return;
+    }
+
+    document.getElementById("step2").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+
+    document.getElementById("ageText").innerText =
+        age + " years of strength & kindness 💫";
+
+    document.getElementById("message").innerText =
+        "To my greatest supporter and responsibility taker 💙\n\n" +
+        "Strong on the court 🏐, cute at heart 💖,\n" +
+        "Handsome, intelligent, disciplined,\n" +
+        "A true MR. PERFECT 👑\n\n" +
+        "Happy Birthday from your cutest irritation 😌❤️";
+
+    createBalloons();
+}
+
+function createBalloons() {
+    for (let i = 0; i < 15; i++) {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+        b.style.animationDuration = 4 + Math.random()*4 + "s";
+        document.body.appendChild(b);
+    }
+}
+</script>
+
+</body>
+</html>
